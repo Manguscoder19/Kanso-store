@@ -7,10 +7,25 @@
 
 const STORAGE_KEYS = {
   cart: 'kanso_cart_v1',
-  wishlist: 'kanso_wishlist_v1'
+  wishlist: 'kanso_wishlist_v1',
+  theme: 'kanso_theme_v1',
+  reviews: 'kanso_reviews_v1'
 };
 
 const FREE_SHIPPING_THRESHOLD = 12000;
+const SHIPPING_FEE = 499;
+
+/* Apply saved theme immediately to avoid flash */
+(function applyInitialTheme() {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEYS.theme);
+    if (saved === 'dark' || saved === 'light') {
+      document.documentElement.setAttribute('data-theme', saved);
+    }
+  } catch {
+    // ignore
+  }
+})();
 
 /* ---------- State Helpers ---------- */
 function readStorage(key, fallback) {
@@ -271,6 +286,208 @@ function updateWishlistUI() {
     btn.classList.toggle('active', isSaved);
     btn.setAttribute('aria-pressed', String(isSaved));
   });
+
+  renderWishlistDrawer();
+}
+
+/* ---------- Theme Toggle ---------- */
+function initThemeToggle() {
+  document.querySelectorAll('[data-theme-toggle]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const current = document.documentElement.getAttribute('data-theme') || 'light';
+      const next = current === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      try {
+        localStorage.setItem(STORAGE_KEYS.theme, next);
+      } catch {
+        // ignore
+      }
+      showToast(next === 'dark' ? 'Dark mode enabled' : 'Light mode enabled');
+    });
+  });
+}
+
+/* ---------- Wishlist Drawer ---------- */
+function renderWishlistDrawer() {
+  const listEl = document.getElementById('wishlist-items');
+  if (!listEl) return;
+
+  const valid = wishlist.map(getProductById).filter(Boolean);
+  if (valid.length === 0) {
+    listEl.innerHTML = `
+      <div class="bag-empty">
+        <p>No saved objects yet.</p>
+        <button type="button" class="btn-text" data-close-wishlist>Explore Collection</button>
+      </div>
+    `;
+    return;
+  }
+
+  listEl.innerHTML = valid
+    .map(
+      (product) => `
+        <div class="bag-item">
+          <div class="bag-item-img">
+            <img src="${product.image}" alt="${escapeHtml(product.name)}" loading="lazy" />
+          </div>
+          <div class="bag-item-details">
+            <div class="bag-item-top">
+              <div>
+                <a href="product.html?id=${encodeURIComponent(product.id)}" class="bag-item-name">
+                  ${escapeHtml(product.name)}
+                </a>
+                <div class="bag-item-finish">${escapeHtml(product.categoryLabel)}</div>
+              </div>
+              <div class="bag-item-price">${formatPrice(product.price)}</div>
+            </div>
+            <div class="wishlist-item-actions">
+              <button type="button" class="move-to-bag-btn" data-move-to-bag="${product.id}">
+                Move to Bag
+              </button>
+              <button type="button" class="remove-btn" data-wishlist-remove="${product.id}">
+                Remove
+              </button>
+            </div>
+          </div>
+        </div>
+      `
+    )
+    .join('');
+}
+
+function openWishlistDrawer() {
+  const overlay = document.getElementById('wishlist-overlay');
+  if (!overlay) return;
+  renderWishlistDrawer();
+  overlay.classList.add('open');
+  overlay.setAttribute('aria-hidden', 'false');
+  document.body.classList.add('no-scroll');
+}
+
+function closeWishlistDrawer() {
+  const overlay = document.getElementById('wishlist-overlay');
+  if (!overlay) return;
+  overlay.classList.remove('open');
+  overlay.setAttribute('aria-hidden', 'true');
+  document.body.classList.remove('no-scroll');
+}
+
+/* ---------- Checkout Modal ---------- */
+function renderCheckoutSummary() {
+  const itemsEl = document.getElementById('checkout-summary-items');
+  const subtotalEl = document.getElementById('checkout-subtotal');
+  const shippingEl = document.getElementById('checkout-shipping');
+  const totalEl = document.getElementById('checkout-total');
+  if (!itemsEl) return;
+
+  const subtotal = getCartSubtotal();
+  const shipping = subtotal >= FREE_SHIPPING_THRESHOLD || subtotal === 0 ? 0 : SHIPPING_FEE;
+  const total = subtotal + shipping;
+
+  itemsEl.innerHTML = cart
+    .map((item) => {
+      const product = getProductById(item.id);
+      if (!product) return '';
+      return `
+        <div class="summary-item">
+          <span>${escapeHtml(product.name)} × ${item.qty}</span>
+          <span>${formatPrice(product.price * item.qty)}</span>
+        </div>
+      `;
+    })
+    .join('');
+
+  if (subtotalEl) subtotalEl.textContent = formatPrice(subtotal);
+  if (shippingEl) shippingEl.textContent = shipping === 0 ? 'Free' : formatPrice(shipping);
+  if (totalEl) totalEl.textContent = formatPrice(total);
+}
+
+function openCheckoutModal() {
+  const overlay = document.getElementById('checkout-overlay');
+  if (!overlay || cart.length === 0) return;
+
+  const formWrap = document.getElementById('checkout-form-view');
+  const successWrap = document.getElementById('checkout-success-view');
+  if (formWrap) formWrap.style.display = 'block';
+  if (successWrap) successWrap.style.display = 'none';
+
+  renderCheckoutSummary();
+  closeBagDrawer();
+  overlay.classList.add('open');
+  overlay.setAttribute('aria-hidden', 'false');
+  document.body.classList.add('no-scroll');
+}
+
+function closeCheckoutModal() {
+  const overlay = document.getElementById('checkout-overlay');
+  if (!overlay) return;
+  overlay.classList.remove('open');
+  overlay.setAttribute('aria-hidden', 'true');
+  document.body.classList.remove('no-scroll');
+}
+
+function initCheckout() {
+  const overlay = document.getElementById('checkout-overlay');
+  const form = document.getElementById('checkout-form');
+  if (!overlay) return;
+
+  overlay.querySelectorAll('[data-close-checkout]').forEach((el) => {
+    el.addEventListener('click', closeCheckoutModal);
+  });
+
+  // Payment option active state
+  overlay.querySelectorAll('.payment-option').forEach((label) => {
+    label.addEventListener('click', () => {
+      overlay.querySelectorAll('.payment-option').forEach((l) => l.classList.remove('active'));
+      label.classList.add('active');
+    });
+  });
+
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const errorEl = document.getElementById('checkout-error');
+    const name = document.getElementById('co-name').value.trim();
+    const email = document.getElementById('co-email').value.trim();
+    const phone = document.getElementById('co-phone').value.trim();
+    const address = document.getElementById('co-address').value.trim();
+    const city = document.getElementById('co-city').value.trim();
+    const pincode = document.getElementById('co-pincode').value.trim();
+
+    if (!name || !address || !city || !pincode) {
+      errorEl.textContent = 'Please complete all required shipping fields.';
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      errorEl.textContent = 'Please enter a valid email address.';
+      return;
+    }
+    if (!/^\d{6}$/.test(pincode)) {
+      errorEl.textContent = 'Please enter a valid 6-digit Indian PIN code.';
+      return;
+    }
+    if (phone && !/^[+\d\s-]{8,15}$/.test(phone)) {
+      errorEl.textContent = 'Please enter a valid phone number.';
+      return;
+    }
+
+    errorEl.textContent = '';
+    const orderId = `KNS-${Math.floor(100000 + Math.random() * 900000)}`;
+    const subtotal = getCartSubtotal();
+    const shipping = subtotal >= FREE_SHIPPING_THRESHOLD ? 0 : SHIPPING_FEE;
+    const total = formatPrice(subtotal + shipping);
+
+    document.getElementById('checkout-order-id').textContent = orderId;
+    document.getElementById('checkout-success-text').textContent =
+      `Thank you, ${name}. Your order of ${total} has been confirmed. A receipt has been sent to ${email}.`;
+
+    document.getElementById('checkout-form-view').style.display = 'none';
+    document.getElementById('checkout-success-view').style.display = 'block';
+
+    cart = [];
+    saveCart();
+    form.reset();
+    showToast(`Order ${orderId} confirmed!`);
+  });
 }
 
 /* ---------- Header & Mobile Nav ---------- */
@@ -314,9 +531,39 @@ function initBagEvents() {
     btn.addEventListener('click', openBagDrawer);
   });
 
+  document.querySelectorAll('[data-open-wishlist]').forEach((btn) => {
+    btn.addEventListener('click', openWishlistDrawer);
+  });
+
   document.addEventListener('click', (e) => {
     if (e.target.closest('[data-close-bag]')) {
       closeBagDrawer();
+      return;
+    }
+
+    if (e.target.closest('[data-close-wishlist]')) {
+      closeWishlistDrawer();
+      return;
+    }
+
+    const moveBtn = e.target.closest('[data-move-to-bag]');
+    if (moveBtn) {
+      const id = moveBtn.getAttribute('data-move-to-bag');
+      addToCart(id);
+      wishlist = wishlist.filter((w) => w !== id);
+      writeStorage(STORAGE_KEYS.wishlist, wishlist);
+      updateWishlistUI();
+      closeWishlistDrawer();
+      openBagDrawer();
+      return;
+    }
+
+    const wishRemoveBtn = e.target.closest('[data-wishlist-remove]');
+    if (wishRemoveBtn) {
+      const id = wishRemoveBtn.getAttribute('data-wishlist-remove');
+      wishlist = wishlist.filter((w) => w !== id);
+      writeStorage(STORAGE_KEYS.wishlist, wishlist);
+      updateWishlistUI();
       return;
     }
 
@@ -360,6 +607,10 @@ function initBagEvents() {
 
   document.getElementById('checkout-btn')?.addEventListener('click', () => {
     if (cart.length === 0) return;
+    if (document.getElementById('checkout-overlay')) {
+      openCheckoutModal();
+      return;
+    }
     const total = formatPrice(getCartSubtotal());
     cart = [];
     saveCart();
@@ -370,6 +621,8 @@ function initBagEvents() {
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
       closeBagDrawer();
+      closeWishlistDrawer();
+      closeCheckoutModal();
       closeQuickView();
       const mobileNav = document.getElementById('mobile-nav');
       if (mobileNav?.classList.contains('open')) {
@@ -745,8 +998,10 @@ function initCatalog() {
 
 /* ---------- Boot ---------- */
 document.addEventListener('DOMContentLoaded', () => {
+  initThemeToggle();
   initHeader();
   initBagEvents();
+  initCheckout();
   initQuickView();
   initAccordions();
   initNewsletter();

@@ -140,4 +140,110 @@ document.addEventListener('DOMContentLoaded', () => {
     relatedGrid.innerHTML = related.map(renderProductCard).join('');
     updateWishlistUI();
   }
+
+  /* ---------- Customer Reviews & Write a Review ---------- */
+  const reviewsListEl = document.getElementById('reviews-list');
+  const reviewForm = document.getElementById('review-form');
+  const starButtons = document.querySelectorAll('.star-pick-btn');
+  let selectedRating = 5;
+
+  const SEEDED_REVIEWS = [
+    {
+      author: 'Ananya Mehta',
+      rating: 5,
+      date: '12 Dec 2026',
+      comment:
+        'Beautiful finish and surprisingly solid build quality. Arrived well packed with zero plastic and blends effortlessly into our living room.'
+    },
+    {
+      author: 'Rohan Kulkarni',
+      rating: 5,
+      date: '28 Nov 2026',
+      comment:
+        'Minimalist without feeling cold. Every detail—from the materials to the subtle texture—feels thoughtfully considered.'
+    }
+  ];
+
+  function loadProductReviews() {
+    const all = readStorage(STORAGE_KEYS.reviews, {});
+    const custom = Array.isArray(all[product.id]) ? all[product.id] : [];
+    return [...custom, ...SEEDED_REVIEWS];
+  }
+
+  function renderReviews() {
+    if (!reviewsListEl) return;
+    const list = loadProductReviews();
+    const countEl = document.getElementById('reviews-count');
+    if (countEl) countEl.textContent = `${list.length} verified reviews`;
+
+    reviewsListEl.innerHTML = list
+      .map(
+        (r) => `
+          <article class="review-card">
+            <div class="review-top">
+              <span class="review-author">${escapeHtml(r.author)}</span>
+              <span class="review-date">${escapeHtml(r.date)}</span>
+            </div>
+            <div class="review-stars" aria-label="${r.rating} out of 5 stars">
+              ${'★'.repeat(r.rating)}${'☆'.repeat(5 - r.rating)}
+            </div>
+            <p class="review-body">${escapeHtml(r.comment)}</p>
+          </article>
+        `
+      )
+      .join('');
+  }
+
+  function updateStarPicker() {
+    starButtons.forEach((btn) => {
+      const val = Number(btn.getAttribute('data-star'));
+      btn.classList.toggle('active', val <= selectedRating);
+    });
+  }
+
+  starButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      selectedRating = Number(btn.getAttribute('data-star'));
+      updateStarPicker();
+    });
+  });
+
+  reviewForm?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const author = document.getElementById('rev-name').value.trim();
+    const comment = document.getElementById('rev-comment').value.trim();
+    const errorEl = document.getElementById('rev-error');
+
+    if (!author || comment.length < 10) {
+      if (errorEl) {
+        errorEl.textContent = 'Please enter your name and at least 10 characters for your review.';
+      }
+      return;
+    }
+
+    if (errorEl) errorEl.textContent = '';
+    const all = readStorage(STORAGE_KEYS.reviews, {});
+    if (!Array.isArray(all[product.id])) all[product.id] = [];
+
+    all[product.id].unshift({
+      author,
+      rating: selectedRating,
+      date: new Date().toLocaleDateString('en-IN', {
+        day: '2-digit',
+        month: 'short',
+        year: 'numeric'
+      }),
+      comment
+    });
+
+    writeStorage(STORAGE_KEYS.reviews, all);
+    reviewForm.reset();
+    selectedRating = 5;
+    updateStarPicker();
+    renderReviews();
+    showToast('Thank you! Your review has been posted.');
+  });
+
+  updateStarPicker();
+  renderReviews();
 });
