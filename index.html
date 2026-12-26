@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kanso — Quiet Objects for Everyday Rituals</title>
+  <meta
+    name="description"
+    content="Explore thoughtfully crafted minimalist lighting, wireless audio, home objects, and workspace tools designed for calm daily living."
+  />
+
+  <!-- Google Fonts: Editorial serif paired with clean sans-serif -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <!-- Announcement Bar -->
+  <div class="announcement-bar">
+    Complimentary shipping on orders over ₹12,000 &nbsp;·&nbsp; Two-year studio warranty
+  </div>
+
+  <!-- Site Header / Navigation Bar -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <div style="display:flex;align-items:center;gap:0.75rem;">
+        <button
+          type="button"
+          class="icon-btn menu-toggle"
+          id="menu-toggle"
+          aria-label="Open navigation menu"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round">
+            <line x1="3" y1="7" x2="21" y2="7" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="17" x2="15" y2="17" />
+          </svg>
+        </button>
+        <a href="index.html" class="brand-logo" aria-label="Kanso Home">Kanso</a>
+      </div>
+
+      <nav class="main-nav" aria-label="Product categories">
+        <a href="#catalog" class="nav-link active" data-category-select="all" data-scroll-catalog>All</a>
+        <a href="#catalog" class="nav-link" data-category-select="lighting" data-scroll-catalog>Lighting</a>
+        <a href="#catalog" class="nav-link" data-category-select="audio" data-scroll-catalog>Audio &amp; Tech</a>
+        <a href="#catalog" class="nav-link" data-category-select="home" data-scroll-catalog>Home Objects</a>
+        <a href="#catalog" class="nav-link" data-category-select="workspace" data-scroll-catalog>Workspace</a>
+        <a href="#spotlight" class="nav-link">Featured</a>
+      </nav>
+
+      <div class="header-actions">
+        <button
+          type="button"
+          class="icon-btn"
+          id="header-search-btn"
+          aria-label="Search products"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="7" />
+            <line x1="20" y1="20" x2="16.2" y2="16.2" />
+          </svg>
+        </button>
+        <button
+          type="button"
+          class="icon-btn"
+          aria-label="Saved items"
+          onclick="document.getElementById('catalog').scrollIntoView({behavior:'smooth'})"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+          </svg>
+          <span class="badge-count" data-wishlist-count data-empty="true">0</span>
+        </button>
+        <button
+          type="button"
+          class="icon-btn"
+          data-open-bag
+          aria-label="Open shopping bag"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <path d="M16 10a4 4 0 0 1-8 0" />
+          </svg>
+          <span class="badge-count" data-cart-count data-empty="true">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-nav" id="mobile-nav" aria-hidden="true">
+    <div class="mobile-nav-backdrop" data-close-mobile-nav></div>
+    <aside class="mobile-nav-panel" aria-label="Mobile menu">
+      <div>
+        <div class="mobile-nav-header">
+          <span class="brand-logo" style="font-size:1.35rem;">Kanso</span>
+          <button type="button" class="icon-btn" data-close-mobile-nav aria-label="Close menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round">
+              <line x1="6" y1="6" x2="18" y2="18" />
+              <line x1="18" y1="6" x2="6" y2="18" />
+            </svg>
+          </button>
+        </div>
+        <div class="mobile-nav-links">
+          <a href="#catalog" class="mobile-nav-link" data-category-select="all" data-scroll-catalog>All Objects</a>
+          <a href="#catalog" class="mobile-nav-link" data-category-select="lighting" data-scroll-catalog>Lighting</a>
+          <a href="#catalog" class="mobile-nav-link" data-category-select="audio" data-scroll-catalog>Audio &amp; Tech</a>
+          <a href="#catalog" class="mobile-nav-link" data-category-select="home" data-scroll-catalog>Home Objects</a>
+          <a href="#catalog" class="mobile-nav-link" data-category-select="workspace" data-scroll-catalog>Workspace</a>
+          <a href="#spotlight" class="mobile-nav-link" data-close-mobile-nav>Featured: Monolith One</a>
+        </div>
+      </div>
+      <div class="mobile-nav-footer">
+        <p>Complimentary shipping on orders over ₹12,000.</p>
+      </div>
+    </aside>
+  </div>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero" aria-label="Featured collection">
+      <div class="hero-media">
+        <img
+          src="assets/images/hero.jpg"
+          alt="Architectural oak console table holding a matte ceramic table lamp, anodized aluminum speaker, and smoked glass carafe"
+        />
+      </div>
+      <div class="hero-overlay" aria-hidden="true"></div>
+      <div class="container">
+        <div class="hero-content">
+          <p class="eyebrow">Autumn / Winter Collection</p>
+          <h1 class="hero-title">Quiet objects for everyday rituals.</h1>
+          <p class="hero-desc">
+            Thoughtfully proportioned lighting, acoustics, and tactile home tools made from
+            stoneware, anodized aluminum, and solid timber.
+          </p>
+          <div class="hero-actions">
+            <a href="#catalog" class="btn btn-primary">Explore Collection</a>
+            <a href="#spotlight" class="btn-text">Discover Monolith One →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Category Navigation Strip -->
+    <section class="category-section" aria-label="Browse by category">
+      <div class="container">
+        <div class="category-grid reveal">
+          <button type="button" class="category-card" data-category-select="lighting" data-scroll-catalog>
+            <div class="category-top">
+              <span class="category-name">Lighting</span>
+              <span class="category-meta">03</span>
+            </div>
+            <p class="category-desc">Warm, architectural illumination</p>
+          </button>
+
+          <button type="button" class="category-card" data-category-select="audio" data-scroll-catalog>
+            <div class="category-top">
+              <span class="category-name">Audio &amp; Tech</span>
+              <span class="category-meta">03</span>
+            </div>
+            <p class="category-desc">Tuned acoustics &amp; calm hardware</p>
+          </button>
+
+          <button type="button" class="category-card" data-category-select="home" data-scroll-catalog>
+            <div class="category-top">
+              <span class="category-name">Home Objects</span>
+              <span class="category-meta">03</span>
+            </div>
+            <p class="category-desc">Tactile glass, stone &amp; scent</p>
+          </button>
+
+          <button type="button" class="category-card" data-category-select="workspace" data-scroll-catalog>
+            <div class="category-top">
+              <span class="category-name">Workspace</span>
+              <span class="category-meta">02</span>
+            </div>
+            <p class="category-desc">Tools for focused daily work</p>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Product Catalog Section (12 products, search, filters, sorting) -->
+    <section class="catalog-section" id="catalog">
+      <div class="container">
+        <div class="catalog-header reveal">
+          <div>
+            <p class="eyebrow">The Collection</p>
+            <h2 class="section-heading">Curated essentials</h2>
+          </div>
+          <p class="section-subcopy">
+            Eleven enduring pieces designed to sit harmoniously together across living rooms,
+            desks, and quiet corners.
+          </p>
+        </div>
+
+        <div class="catalog-toolbar">
+          <div class="filter-pills" role="tablist" aria-label="Filter products by category">
+            <button type="button" class="filter-pill active" data-category-select="all">All Objects</button>
+            <button type="button" class="filter-pill" data-category-select="lighting">Lighting</button>
+            <button type="button" class="filter-pill" data-category-select="audio">Audio &amp; Tech</button>
+            <button type="button" class="filter-pill" data-category-select="home">Home Objects</button>
+            <button type="button" class="filter-pill" data-category-select="workspace">Workspace</button>
+          </div>
+
+          <div class="toolbar-controls">
+            <div class="search-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                <circle cx="11" cy="11" r="7" />
+                <line x1="20" y1="20" x2="16.2" y2="16.2" />
+              </svg>
+              <label for="catalog-search" class="sr-only">Search products</label>
+              <input
+                type="search"
+                id="catalog-search"
+                class="search-input"
+                placeholder="Search objects..."
+                autocomplete="off"
+              />
+              <button type="button" class="search-clear" id="search-clear" aria-label="Clear search">×</button>
+            </div>
+
+            <label for="catalog-sort" class="sr-only">Sort products</label>
+            <select id="catalog-sort" class="sort-select">
+              <option value="featured">Sort: Featured</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="name-asc">Name: A to Z</option>
+            </select>
+          </div>
+        </div>
+
+        <p class="results-meta" id="results-meta" aria-live="polite"></p>
+
+        <div class="product-grid" id="product-grid">
+          <!-- Populated dynamically from js/products.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Product Details Spotlight Section -->
+    <section class="spotlight-section" id="spotlight" aria-label="Featured product details">
+      <div class="container">
+        <div class="spotlight-grid reveal">
+          <div class="spotlight-image">
+            <img
+              src="assets/images/prod-audio-01.jpg"
+              alt="Monolith One wireless acoustic speaker in oatmeal wool fabric"
+              loading="lazy"
+            />
+          </div>
+
+          <div class="spotlight-body">
+            <p class="eyebrow">Flagship Study · Audio &amp; Tech</p>
+            <h2 class="section-heading">Monolith One Speaker</h2>
+            <p class="spotlight-price">₹34,990</p>
+            <p class="spotlight-desc">
+              Monolith One delivers balanced, omnidirectional sound tuned for quiet rooms and
+              open living spaces alike. Its cylindrical cabinet eliminates harsh standing waves,
+              while a machined brushed aluminum top dial offers tactile volume control.
+            </p>
+
+            <div class="finish-selector">
+              <p class="finish-label">Finish: <strong id="spotlight-finish-name">Oatmeal</strong></p>
+              <div class="finish-options">
+                <button
+                  type="button"
+                  class="finish-btn active"
+                  data-spotlight-finish="Oatmeal"
+                  aria-label="Oatmeal"
+                >
+                  <span style="background-color:#D8CFC2;"></span>
+                </button>
+                <button
+                  type="button"
+                  class="finish-btn"
+                  data-spotlight-finish="Obsidian"
+                  aria-label="Obsidian"
+                >
+                  <span style="background-color:#262523;"></span>
+                </button>
+                <button
+                  type="button"
+                  class="finish-btn"
+                  data-spotlight-finish="Stone"
+                  aria-label="Stone"
+                >
+                  <span style="background-color:#9D968B;"></span>
+                </button>
+              </div>
+            </div>
+
+            <div class="spotlight-actions">
+              <button type="button" class="btn btn-primary" id="spotlight-add-btn">
+                Add to Bag — ₹34,990
+              </button>
+              <a href="product.html?id=monolith-one-speaker" class="btn-text">
+                Full Details →
+              </a>
+            </div>
+
+            <div class="accordion">
+              <div class="accordion-item">
+                <button type="button" class="accordion-trigger" aria-expanded="false">
+                  <span>Specifications</span>
+                  <span class="accordion-icon" aria-hidden="true">+</span>
+                </button>
+                <div class="accordion-content">
+                  <div class="accordion-content-inner">
+                    <div class="specs-list">
+                      <div class="specs-row">
+                        <span class="specs-key">Dimensions</span>
+                        <span class="specs-val">28 cm H × 14 cm Ø</span>
+                      </div>
+                      <div class="specs-row">
+                        <span class="specs-key">Connectivity</span>
+                        <span class="specs-val">Wi-Fi, AirPlay 2, Bluetooth 5.3, AUX</span>
+                      </div>
+                      <div class="specs-row">
+                        <span class="specs-key">Amplification</span>
+                        <span class="specs-val">Class-D 90W bi-amplified</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="accordion-item">
+                <button type="button" class="accordion-trigger" aria-expanded="false">
+                  <span>Materials &amp; Care</span>
+                  <span class="accordion-icon" aria-hidden="true">+</span>
+                </button>
+                <div class="accordion-content">
+                  <div class="accordion-content-inner">
+                    Wrapped in acoustically transparent Danish wool-blend textile with a solid
+                    bead-blasted anodized aluminum control ring. Dust gently with a dry soft brush.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Brand Values / Craftsmanship -->
+    <section class="values-section" aria-label="Our principles">
+      <div class="container">
+        <div class="values-grid reveal">
+          <div class="value-item">
+            <span class="value-number">01</span>
+            <h3 class="value-title">Honest Materials</h3>
+            <p class="value-desc">
+              Solid European oak, honed travertine, borosilicate glass, and recycled anodized
+              aluminum chosen to age gracefully.
+            </p>
+          </div>
+          <div class="value-item">
+            <span class="value-number">02</span>
+            <h3 class="value-title">Repairable by Design</h3>
+            <p class="value-desc">
+              Modular fasteners and replaceable LED light sources ensure every object stays in use
+              for decades, not seasons.
+            </p>
+          </div>
+          <div class="value-item">
+            <span class="value-number">03</span>
+            <h3 class="value-title">Two-Year Warranty</h3>
+            <p class="value-desc">
+              Every lighting and acoustic piece includes comprehensive studio support and
+              straightforward component care.
+            </p>
+          </div>
+          <div class="value-item">
+            <span class="value-number">04</span>
+            <h3 class="value-title">Carbon-Neutral Delivery</h3>
+            <p class="value-desc">
+              Plastic-free molded pulp packaging with complimentary tracked shipping on orders
+              above ₹12,000.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Newsletter Signup -->
+    <section class="newsletter-section" aria-label="Newsletter signup">
+      <div class="container">
+        <div class="newsletter-inner reveal">
+          <p class="eyebrow">Studio Dispatch</p>
+          <h2 class="section-heading">Notes on form &amp; quiet living</h2>
+          <p>
+            Occasional letters announcing small-batch releases, material studies, and private
+            studio exhibitions.
+          </p>
+          <form class="newsletter-form" id="newsletter-form" novalidate>
+            <label for="newsletter-email" class="sr-only">Email address</label>
+            <input
+              type="email"
+              id="newsletter-email"
+              class="newsletter-input"
+              placeholder="name@example.com"
+              required
+            />
+            <button type="submit" class="btn btn-primary">Subscribe</button>
+          </form>
+          <p class="newsletter-message" id="newsletter-message" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Professional Multi-Column Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="brand-logo">Kanso</a>
+          <p class="footer-tagline">
+            An independent design studio creating calm, enduring objects for lighting, sound,
+            living spaces, and focused work.
+          </p>
+          <div class="social-links">
+            <a href="#" class="social-link" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <rect x="3" y="3" width="18" height="18" rx="5" />
+                <circle cx="12" cy="12" r="4" />
+                <circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" />
+              </svg>
+            </a>
+            <a href="#" class="social-link" aria-label="Pinterest">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+                <path d="M12 3a9 9 0 0 0-3.2 17.4c0-.8.2-1.8.4-2.6l1.3-5.2s-.3-.7-.3-1.7c0-1.6.9-2.8 2.1-2.8 1 0 1.4.7 1.4 1.6 0 1-.6 2.5-.9 3.8-.3 1.1.5 2 1.7 2 2 0 3.5-2.1 3.5-5.2 0-2.7-1.9-4.6-4.7-4.6-3.2 0-5.1 2.4-5.1 4.9 0 1 .4 2 .8 2.6" />
+              </svg>
+            </a>
+            <a href="#" class="social-link" aria-label="YouTube">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round">
+                <rect x="2.5" y="5.5" width="19" height="13" rx="3" />
+                <polygon points="10,9 15.5,12 10,15" fill="currentColor" stroke="none" />
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Shop</h3>
+          <ul class="footer-links">
+            <li><a href="#catalog" data-category-select="all" data-scroll-catalog>All Objects</a></li>
+            <li><a href="#catalog" data-category-select="lighting" data-scroll-catalog>Lighting</a></li>
+            <li><a href="#catalog" data-category-select="audio" data-scroll-catalog>Audio &amp; Tech</a></li>
+            <li><a href="#catalog" data-category-select="home" data-scroll-catalog>Home Objects</a></li>
+            <li><a href="#catalog" data-category-select="workspace" data-scroll-catalog>Workspace</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Client Care</h3>
+          <ul class="footer-links">
+            <li><a href="#spotlight">Shipping &amp; Delivery</a></li>
+            <li><a href="#spotlight">Returns &amp; Exchanges</a></li>
+            <li><a href="#spotlight">Warranty &amp; Repairs</a></li>
+            <li><a href="#spotlight">Product Care Guide</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Studio</h3>
+          <ul class="footer-links">
+            <li><a href="#spotlight">About Kanso</a></li>
+            <li><a href="#spotlight">Materials &amp; Ethics</a></li>
+            <li><a href="#spotlight">Trade Program</a></li>
+            <li><a href="mailto:hello@kansostudio.example">hello@kansostudio.example</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 Kanso Studio. All rights reserved.</p>
+        <div class="footer-legal">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+          <a href="#">Accessibility</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Shopping Bag Drawer -->
+  <div class="drawer-overlay" id="bag-overlay" aria-hidden="true">
+    <div class="drawer-backdrop" data-close-bag></div>
+    <aside class="bag-drawer" aria-label="Shopping bag">
+      <div class="bag-header">
+        <h2 class="bag-title">Shopping Bag</h2>
+        <button type="button" class="icon-btn" data-close-bag aria-label="Close shopping bag">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round">
+            <line x1="6" y1="6" x2="18" y2="18" />
+            <line x1="18" y1="6" x2="6" y2="18" />
+          </svg>
+        </button>
+      </div>
+      <div class="shipping-meter">
+        <span id="shipping-meter-text">Add ₹12,000 more for complimentary shipping.</span>
+        <div class="shipping-bar">
+          <div class="shipping-bar-fill" id="shipping-bar-fill"></div>
+        </div>
+      </div>
+      <div class="bag-items" id="bag-items"></div>
+      <div class="bag-footer">
+        <div class="bag-subtotal-row">
+          <span class="bag-subtotal-label">Subtotal</span>
+          <span class="bag-subtotal-val" id="bag-subtotal">₹0</span>
+        </div>
+        <p class="bag-note">Taxes and duties calculated at checkout.</p>
+        <button type="button" class="btn btn-primary" id="checkout-btn">Proceed to Checkout</button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Quick View Modal -->
+  <div class="modal-overlay" id="quickview-overlay" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="qv-title">
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-dialog">
+      <button type="button" class="modal-close" data-close-modal aria-label="Close quick view">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <line x1="6" y1="6" x2="18" y2="18" />
+          <line x1="18" y1="6" x2="6" y2="18" />
+        </svg>
+      </button>
+      <div class="modal-grid">
+        <div class="modal-media">
+          <img id="qv-img" src="" alt="" />
+        </div>
+        <div class="modal-body">
+          <p class="eyebrow" id="qv-category"></p>
+          <h3 class="modal-title" id="qv-title"></h3>
+          <p class="modal-price" id="qv-price"></p>
+          <p class="modal-desc" id="qv-desc"></p>
+
+          <div class="finish-selector" style="margin-bottom:0.5rem;">
+            <p class="finish-label">Finish: <strong id="qv-finish-name"></strong></p>
+            <div class="finish-options" id="qv-finish-options"></div>
+          </div>
+
+          <div class="modal-actions">
+            <button type="button" class="btn btn-primary" id="qv-add-btn">Add to Bag</button>
+            <a href="product.html" class="btn-text" id="qv-detail-link">View Full Page →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <script src="js/products.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
