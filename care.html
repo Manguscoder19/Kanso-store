@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Client Care &amp; Policies — Kanso Studio</title>
+  <meta
+    name="description"
+    content="Shipping & delivery, returns & exchanges, 2-year warranty, product care guide, privacy policy, and terms for Kanso Studio."
+  />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <div class="announcement-bar">
+    Complimentary shipping on orders over ₹12,000 &nbsp;·&nbsp; Two-year studio warranty
+  </div>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <div style="display:flex;align-items:center;gap:0.75rem;">
+        <button type="button" class="icon-btn menu-toggle" id="menu-toggle" aria-label="Open navigation menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round">
+            <line x1="3" y1="7" x2="21" y2="7" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="17" x2="15" y2="17" />
+          </svg>
+        </button>
+        <a href="index.html" class="brand-logo" aria-label="Kanso Home">Kanso</a>
+      </div>
+
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a href="index.html#catalog" class="nav-link">All</a>
+        <a href="index.html?category=lighting#catalog" class="nav-link">Lighting</a>
+        <a href="index.html?category=audio#catalog" class="nav-link">Audio &amp; Tech</a>
+        <a href="index.html?category=home#catalog" class="nav-link">Home Objects</a>
+        <a href="index.html?category=workspace#catalog" class="nav-link">Workspace</a>
+        <a href="about.html" class="nav-link">About</a>
+        <a href="care.html" class="nav-link active">Care</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-btn theme-toggle" data-theme-toggle aria-label="Toggle dark or light theme" title="Toggle theme">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4" />
+            <line x1="12" y1="2" x2="12" y2="5" />
+            <line x1="12" y1="19" x2="12" y2="22" />
+            <line x1="4.93" y1="4.93" x2="7.05" y2="7.05" />
+            <line x1="16.95" y1="16.95" x2="19.07" y2="19.07" />
+            <line x1="2" y1="12" x2="5" y2="12" />
+            <line x1="19" y1="12" x2="22" y2="12" />
+            <line x1="4.93" y1="19.07" x2="7.05" y2="16.95" />
+            <line x1="16.95" y1="7.05" x2="19.07" y2="4.93" />
+          </svg>
+        </button>
+        <button type="button" class="icon-btn" data-open-wishlist aria-label="Open saved items">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+          </svg>
+          <span class="badge-count" data-wishlist-count data-empty="true">0</span>
+        </button>
+        <button type="button" class="icon-btn" data-open-bag aria-label="Open shopping bag">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <path d="M16 10a4 4 0 0 1-8 0" />
+          </svg>
+          <span class="badge-count" data-cart-count data-empty="true">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-nav" id="mobile-nav" aria-hidden="true">
+    <div class="mobile-nav-backdrop" data-close-mobile-nav></div>
+    <aside class="mobile-nav-panel" aria-label="Mobile menu">
+      <div>
+        <div class="mobile-nav-header">
+          <span class="brand-logo" style="font-size:1.35rem;">Kanso</span>
+          <button type="button" class="icon-btn" data-close-mobile-nav aria-label="Close menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round">
+              <line x1="6" y1="6" x2="18" y2="18" />
+              <line x1="18" y1="6" x2="6" y2="18" />
+            </svg>
+          </button>
+        </div>
+        <div class="mobile-nav-links">
+          <a href="index.html#catalog" class="mobile-nav-link">All Objects</a>
+          <a href="index.html?category=lighting#catalog" class="mobile-nav-link">Lighting</a>
+          <a href="index.html?category=audio#catalog" class="mobile-nav-link">Audio &amp; Tech</a>
+          <a href="index.html?category=home#catalog" class="mobile-nav-link">Home Objects</a>
+          <a href="index.html?category=workspace#catalog" class="mobile-nav-link">Workspace</a>
+          <a href="about.html" class="mobile-nav-link">About &amp; Contact</a>
+          <a href="care.html" class="mobile-nav-link">Client Care</a>
+        </div>
+      </div>
+      <div class="mobile-nav-footer">
+        <p>Complimentary shipping on orders over ₹12,000.</p>
+      </div>
+    </aside>
+  </div>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <p class="eyebrow">Client Care &amp; Policies</p>
+        <h1 class="section-heading">Thoughtful support for every object.</h1>
+        <p class="section-subcopy">
+          Clear details on pan-India delivery, returns, our two-year studio warranty, material care,
+          and store policies.
+        </p>
+      </div>
+    </section>
+
+    <div class="container">
+      <div class="care-layout">
+        <aside class="care-sidebar" aria-label="Client care sections">
+          <a href="#shipping" class="care-nav-link">Shipping &amp; Delivery</a>
+          <a href="#returns" class="care-nav-link">Returns &amp; Exchanges</a>
+          <a href="#warranty" class="care-nav-link">Warranty &amp; Repairs</a>
+          <a href="#care" class="care-nav-link">Product Care Guide</a>
+          <a href="#privacy" class="care-nav-link">Privacy Policy</a>
+          <a href="#terms" class="care-nav-link">Terms of Service</a>
+          <a href="#accessibility" class="care-nav-link">Accessibility</a>
+        </aside>
+
+        <div class="care-content">
+          <section class="care-block" id="shipping">
+            <p class="eyebrow">01 · Logistics</p>
+            <h2>Shipping &amp; Delivery</h2>
+            <p>
+              All orders dispatch from our studio in <strong>Narhe, Pune, Maharashtra</strong> within
+              1–2 business days in plastic-free molded pulp packaging with full transit insurance.
+            </p>
+            <table class="care-table">
+              <thead>
+                <tr>
+                  <th>Region</th>
+                  <th>Estimated Delivery</th>
+                  <th>Fee</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Pune &amp; Mumbai</td>
+                  <td>2–3 business days</td>
+                  <td>Free over ₹12,000 (else ₹499)</td>
+                </tr>
+                <tr>
+                  <td>Metro Cities (Delhi, Bengaluru, Hyderabad, Chennai)</td>
+                  <td>3–5 business days</td>
+                  <td>Free over ₹12,000 (else ₹499)</td>
+                </tr>
+                <tr>
+                  <td>Rest of India</td>
+                  <td>5–7 business days</td>
+                  <td>Free over ₹12,000 (else ₹499)</td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
+
+          <section class="care-block" id="returns">
+            <p class="eyebrow">02 · Returns</p>
+            <h2>Returns &amp; Exchanges</h2>
+            <p>
+              We want every Kanso piece to feel at home in your space. Unused items in original
+              packaging may be returned or exchanged within <strong>30 days of delivery</strong>.
+            </p>
+            <ul class="care-list">
+              <li>Email <a href="mailto:shirshakdongare2005@gmail.com" style="text-decoration:underline;">shirshakdongare2005@gmail.com</a> with your order ID (e.g., <code>KNS-XXXXXX</code>).</li>
+              <li>Our courier team arranges doorstep pickup across serviceable Indian PIN codes.</li>
+              <li>Refunds are processed back to your original payment method within 5–7 business days after inspection.</li>
+              <li>Damaged-in-transit items are replaced immediately at zero cost.</li>
+            </ul>
+          </section>
+
+          <section class="care-block" id="warranty">
+            <p class="eyebrow">03 · Longevity</p>
+            <h2>Warranty &amp; Repairs</h2>
+            <p>
+              Every lighting and acoustic product includes a <strong>two-year studio warranty</strong>
+              covering manufacturing defects in electronics, LED drivers, dimmer switches, and acoustic
+              components.
+            </p>
+            <ul class="care-list">
+              <li>Modular fasteners allow straightforward part replacement instead of full disposal.</li>
+              <li>Accidental damage (such as broken glass shades) is supported with at-cost spare parts.</li>
+              <li>To start a claim, send a short description and photo to <a href="mailto:shirshakdongare2005@gmail.com" style="text-decoration:underline;">shirshakdongare2005@gmail.com</a>.</li>
+            </ul>
+          </section>
+
+          <section class="care-block" id="care">
+            <p class="eyebrow">04 · Maintenance</p>
+            <h2>Product Care Guide</h2>
+            <p>Natural materials develop quiet character over time when cared for gently:</p>
+            <ul class="care-list">
+              <li><strong>Stoneware &amp; Travertine:</strong> Dust with a dry microfiber cloth; blot liquid spills promptly without harsh abrasives.</li>
+              <li><strong>Anodized Aluminum &amp; Brass:</strong> Wipe softly with a lint-free cloth to preserve the matte bead-blasted finish.</li>
+              <li><strong>Solid Oak &amp; Walnut:</strong> Keep away from prolonged direct sunlight; refresh annually with a light coat of food-safe mineral oil.</li>
+              <li><strong>Wool Acoustic Textiles:</strong> Dust gently with a soft bristle brush or low-suction upholstery attachment.</li>
+              <li><strong>Borosilicate Glass:</strong> Hand wash or place on the top dishwasher rack with mild detergent.</li>
+            </ul>
+          </section>
+
+          <section class="care-block" id="privacy">
+            <p class="eyebrow">05 · Data</p>
+            <h2>Privacy Policy</h2>
+            <p>
+              Kanso Studio respects your privacy. This storefront is a static frontend showcase: your
+              shopping bag, saved wishlist, theme preference, and submitted reviews are stored locally
+              in your browser via <code>localStorage</code> and are never sold or transmitted to third
+              parties.
+            </p>
+            <p>
+              For any privacy or inquiry questions, contact us directly at
+              <a href="mailto:shirshakdongare2005@gmail.com" style="text-decoration:underline;">shirshakdongare2005@gmail.com</a>.
+            </p>
+          </section>
+
+          <section class="care-block" id="terms">
+            <p class="eyebrow">06 · Legal</p>
+            <h2>Terms of Service</h2>
+            <p>
+              All product pricing on Kanso Studio is displayed in Indian Rupees (INR, ₹) inclusive of
+              applicable GST. Demo checkout orders generate a confirmation ID locally for showcase
+              purposes and do not process real financial transactions.
+            </p>
+          </section>
+
+          <section class="care-block" id="accessibility">
+            <p class="eyebrow">07 · Inclusion</p>
+            <h2>Accessibility</h2>
+            <p>
+              We aim to keep Kanso Studio comfortable and navigable for everyone—featuring semantic
+              HTML landmarks, clear keyboard focus outlines, descriptive alt text, dark/light theme
+              support, and automatic respect for <code>prefers-reduced-motion</code> system settings.
+            </p>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="brand-logo">Kanso</a>
+          <p class="footer-tagline">
+            An independent design studio creating calm, enduring objects for lighting, sound,
+            living spaces, and focused work.
+          </p>
+          <div class="social-links">
+            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <rect x="3" y="3" width="18" height="18" rx="5" />
+                <circle cx="12" cy="12" r="4" />
+                <circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" />
+              </svg>
+            </a>
+            <a href="https://pinterest.com" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Pinterest">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+                <path d="M12 3a9 9 0 0 0-3.2 17.4c0-.8.2-1.8.4-2.6l1.3-5.2s-.3-.7-.3-1.7c0-1.6.9-2.8 2.1-2.8 1 0 1.4.7 1.4 1.6 0 1-.6 2.5-.9 3.8-.3 1.1.5 2 1.7 2 2 0 3.5-2.1 3.5-5.2 0-2.7-1.9-4.6-4.7-4.6-3.2 0-5.1 2.4-5.1 4.9 0 1 .4 2 .8 2.6" />
+              </svg>
+            </a>
+            <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="YouTube">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round">
+                <rect x="2.5" y="5.5" width="19" height="13" rx="3" />
+                <polygon points="10,9 15.5,12 10,15" fill="currentColor" stroke="none" />
+              </svg>
+            </a>
+          </div>
+        </div>
+        <div>
+          <h3 class="footer-heading">Shop</h3>
+          <ul class="footer-links">
+            <li><a href="index.html#catalog">All Objects</a></li>
+            <li><a href="index.html?category=lighting#catalog">Lighting</a></li>
+            <li><a href="index.html?category=audio#catalog">Audio &amp; Tech</a></li>
+            <li><a href="index.html?category=home#catalog">Home Objects</a></li>
+            <li><a href="index.html?category=workspace#catalog">Workspace</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-heading">Client Care</h3>
+          <ul class="footer-links">
+            <li><a href="care.html#shipping">Shipping &amp; Delivery</a></li>
+            <li><a href="care.html#returns">Returns &amp; Exchanges</a></li>
+            <li><a href="care.html#warranty">Warranty &amp; Repairs</a></li>
+            <li><a href="care.html#care">Product Care Guide</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-heading">Studio</h3>
+          <ul class="footer-links">
+            <li><a href="about.html">About Kanso</a></li>
+            <li><a href="about.html#contact">Contact Us</a></li>
+            <li><a href="mailto:shirshakdongare2005@gmail.com">shirshakdongare2005@gmail.com</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 Kanso Studio · Narhe, Pune. All rights reserved.</p>
+        <div class="footer-legal">
+          <a href="care.html#privacy">Privacy Policy</a>
+          <a href="care.html#terms">Terms of Service</a>
+          <a href="care.html#accessibility">Accessibility</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Shared Bag & Wishlist Drawers + Checkout Modal -->
+  <div class="drawer-overlay" id="bag-overlay" aria-hidden="true">
+    <div class="drawer-backdrop" data-close-bag></div>
+    <aside class="bag-drawer" aria-label="Shopping bag">
+      <div class="bag-header">
+        <h2 class="bag-title">Shopping Bag</h2>
+        <button type="button" class="icon-btn" data-close-bag aria-label="Close shopping bag">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round">
+            <line x1="6" y1="6" x2="18" y2="18" />
+            <line x1="18" y1="6" x2="6" y2="18" />
+          </svg>
+        </button>
+      </div>
+      <div class="shipping-meter">
+        <span id="shipping-meter-text">Add ₹12,000 more for complimentary shipping.</span>
+        <div class="shipping-bar"><div class="shipping-bar-fill" id="shipping-bar-fill"></div></div>
+      </div>
+      <div class="bag-items" id="bag-items"></div>
+      <div class="bag-footer">
+        <div class="bag-subtotal-row">
+          <span class="bag-subtotal-label">Subtotal</span>
+          <span class="bag-subtotal-val" id="bag-subtotal">₹0</span>
+        </div>
+        <p class="bag-note">Taxes and duties calculated at checkout.</p>
+        <button type="button" class="btn btn-primary" id="checkout-btn">Proceed to Checkout</button>
+      </div>
+    </aside>
+  </div>
+
+  <div class="drawer-overlay" id="wishlist-overlay" aria-hidden="true">
+    <div class="drawer-backdrop" data-close-wishlist></div>
+    <aside class="bag-drawer" aria-label="Saved items">
+      <div class="bag-header">
+        <h2 class="bag-title">Saved Objects</h2>
+        <button type="button" class="icon-btn" data-close-wishlist aria-label="Close saved items">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round">
+            <line x1="6" y1="6" x2="18" y2="18" />
+            <line x1="18" y1="6" x2="6" y2="18" />
+          </svg>
+        </button>
+      </div>
+      <div class="bag-items" id="wishlist-items"></div>
+    </aside>
+  </div>
+
+  <div class="modal-overlay" id="checkout-overlay" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="checkout-title">
+    <div class="modal-backdrop" data-close-checkout></div>
+    <div class="modal-dialog checkout-dialog">
+      <button type="button" class="modal-close" data-close-checkout aria-label="Close checkout">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <line x1="6" y1="6" x2="18" y2="18" />
+          <line x1="18" y1="6" x2="6" y2="18" />
+        </svg>
+      </button>
+      <div id="checkout-form-view">
+        <div class="checkout-header">
+          <p class="eyebrow">Secure Checkout</p>
+          <h2 class="section-heading" id="checkout-title" style="font-size:2.1rem;">Complete your order</h2>
+        </div>
+        <form id="checkout-form" novalidate>
+          <div class="checkout-grid">
+            <div>
+              <div class="form-grid">
+                <div class="form-field full"><label class="form-label" for="co-name">Full Name *</label><input class="form-input" type="text" id="co-name" required /></div>
+                <div class="form-field"><label class="form-label" for="co-email">Email *</label><input class="form-input" type="email" id="co-email" required /></div>
+                <div class="form-field"><label class="form-label" for="co-phone">Phone</label><input class="form-input" type="tel" id="co-phone" /></div>
+                <div class="form-field full"><label class="form-label" for="co-address">Street Address *</label><input class="form-input" type="text" id="co-address" required /></div>
+                <div class="form-field"><label class="form-label" for="co-city">City *</label><input class="form-input" type="text" id="co-city" required /></div>
+                <div class="form-field"><label class="form-label" for="co-pincode">PIN Code *</label><input class="form-input" type="text" id="co-pincode" maxlength="6" required /></div>
+                <div class="form-field full">
+                  <span class="form-label">Payment Method</span>
+                  <div class="payment-methods">
+                    <label class="payment-option active"><input type="radio" name="payment" value="upi" checked /> UPI</label>
+                    <label class="payment-option"><input type="radio" name="payment" value="card" /> Card</label>
+                    <label class="payment-option"><input type="radio" name="payment" value="cod" /> Cash on Delivery</label>
+                  </div>
+                </div>
+              </div>
+              <p class="form-error" id="checkout-error" aria-live="polite"></p>
+            </div>
+            <div class="checkout-summary">
+              <h3>Order Summary</h3>
+              <div class="summary-items" id="checkout-summary-items"></div>
+              <div class="summary-totals">
+                <div class="summary-row"><span>Subtotal</span><span id="checkout-subtotal">₹0</span></div>
+                <div class="summary-row"><span>Shipping</span><span id="checkout-shipping">Free</span></div>
+                <div class="summary-row total"><span>Total (incl. GST)</span><span id="checkout-total">₹0</span></div>
+              </div>
+              <button type="submit" class="btn btn-primary" style="width:100%;">Place Order</button>
+            </div>
+          </div>
+        </form>
+      </div>
+      <div id="checkout-success-view" class="checkout-success" style="display:none;">
+        <div class="checkout-success-icon">✓</div>
+        <h3>Order Confirmed</h3>
+        <span class="checkout-order-id" id="checkout-order-id">KNS-000000</span>
+        <p id="checkout-success-text" style="font-size:0.92rem;color:var(--ink-secondary);margin-bottom:1.75rem;"></p>
+        <button type="button" class="btn btn-primary" data-close-checkout>Continue Exploring</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <script src="js/products.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

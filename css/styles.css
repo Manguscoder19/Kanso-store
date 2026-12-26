@@ -2410,6 +2410,120 @@ ol {
   color: #12110f;
 }
 
+/* ---------- Client Care & Policies Page (care.html) ---------- */
+.care-layout {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: clamp(2rem, 5vw, 5rem);
+  padding-block: 4rem 5.5rem;
+  align-items: start;
+}
+
+.care-sidebar {
+  position: sticky;
+  top: calc(var(--header-height) + 1.75rem);
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  border-left: 1px solid var(--border);
+  padding-left: 1.15rem;
+}
+
+.care-nav-link {
+  font-size: 0.85rem;
+  color: var(--ink-secondary);
+  padding-block: 0.38rem;
+  transition: color var(--transition), transform var(--transition);
+}
+
+.care-nav-link:hover {
+  color: var(--ink);
+  transform: translateX(3px);
+}
+
+.care-content {
+  display: flex;
+  flex-direction: column;
+  gap: 3.75rem;
+  max-width: 72ch;
+}
+
+.care-block {
+  scroll-margin-top: calc(var(--header-height) + 2rem);
+  padding-bottom: 3rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.care-block:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.care-block .eyebrow {
+  margin-bottom: 0.5rem;
+}
+
+.care-block h2 {
+  font-family: var(--font-serif);
+  font-size: clamp(1.75rem, 3vw, 2.35rem);
+  font-weight: 400;
+  margin-bottom: 1rem;
+}
+
+.care-block p {
+  font-size: 0.94rem;
+  color: var(--ink-secondary);
+  line-height: 1.75;
+  margin-bottom: 0.9rem;
+}
+
+.care-list {
+  display: grid;
+  gap: 0.55rem;
+  margin-top: 0.75rem;
+  font-size: 0.9rem;
+  color: var(--ink-secondary);
+}
+
+.care-list li {
+  position: relative;
+  padding-left: 1.15rem;
+  line-height: 1.65;
+}
+
+.care-list li::before {
+  content: '—';
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+}
+
+.care-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1rem;
+  font-size: 0.88rem;
+}
+
+.care-table th,
+.care-table td {
+  text-align: left;
+  padding: 0.75rem 0.5rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.care-table th {
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  font-weight: 500;
+}
+
+.care-table td {
+  color: var(--ink-secondary);
+}
+
 /* ---------- Accessibility: Reduced Motion ---------- */
 @media (prefers-reduced-motion: reduce) {
   html {
